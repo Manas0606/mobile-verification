@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odisha Learning & Career Hub — Detailed Notes</title>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f5f8fc}iframe{border:0;width:100%;height:100%;display:block}.badge{position:fixed;right:18px;bottom:18px;z-index:20;background:#08754b;color:#fff;padding:9px 14px;border-radius:999px;font:600 12px system-ui;box-shadow:0 8px 24px #0003;pointer-events:none}</style>
+</head>
+<body>
+<div class="badge">Detailed notes enabled</div>
+<iframe id="app" src="./index.html" title="Odisha Learning and Career Hub"></iframe>
+<script>
+const frame=document.getElementById('app');
+frame.addEventListener('load',()=>{
+ const w=frame.contentWindow,d=w.document;
+ const topic=d.getElementById('noteTopic'),syllabus=d.getElementById('noteSyllabus');
+ if(topic&&!topic.value)topic.value='Java Full Stack Development';
+ if(syllabus&&!syllabus.value)syllabus.value='Core Java, OOP, Collections, Exception Handling, Multithreading, Spring Boot, REST APIs, Hibernate/JPA, SQL, Angular, Testing and Deployment';
+ w.generateNotes=function(){
+  const t=(d.getElementById('noteTopic').value||'Selected Topic').trim();
+  const s=(d.getElementById('noteSyllabus').value||'').trim();
+  const style=d.getElementById('noteStyle').value;
+  const out=d.getElementById('notesOutput');
+  out.style.fontFamily=style==='handwritten'?'"Segoe Print","Comic Sans MS","Nirmala UI",cursive':'"Nirmala UI",system-ui,sans-serif';
+  out.textContent=/java|spring|angular|full stack|hibernate|jpa/i.test(t+' '+s)?javaNotes(t,s):genericNotes(t,s,w.lang||'en');
+  out.scrollTop=0;
+ };
+});
+function javaNotes(topic,syllabus){return `${topic.toUpperCase()} — COMPLETE TOPIC-WISE NOTES
+
+Requested syllabus:
+${syllabus||'Core Java, Spring Boot, Angular, SQL, testing and deployment'}
+
+1. COURSE OVERVIEW
+Java Full Stack Development means building the complete web application.
+• Frontend: Angular, TypeScript, HTML and CSS.
+• Backend: Java, Spring Boot, REST APIs and business logic.
+• Data layer: PostgreSQL/MySQL, SQL and JPA/Hibernate.
+• Tools: Git, Maven, Postman, JUnit and Docker.
+
+Complete request flow:
+User → Angular component → Angular service → HTTP request → Spring Boot controller → service → repository → database → JSON response → Angular UI.
+
+2. CORE JAVA
+Java source code is compiled into bytecode and executed by the JVM.
+• JDK: compiler and development tools.
+• JRE: libraries required to run Java.
+• JVM: executes bytecode.
+• Primitive types: byte, short, int, long, float, double, char and boolean.
+• Reference types: String, arrays, classes and collections.
+
+Example:
+public int add(int first, int second) {
+    return first + second;
+}
+
+Good practice: use meaningful names, keep methods focused, validate external input and avoid deeply nested logic.
+
+3. OBJECT-ORIENTED PROGRAMMING
+Encapsulation keeps fields private and exposes controlled operations.
+Inheritance lets a child reuse or specialise parent behaviour.
+Polymorphism allows one interface to have multiple implementations.
+Abstraction exposes essential behaviour while hiding implementation details.
+
+Interview point:
+Overloading uses the same method name with different parameters. Overriding replaces inherited behaviour in a subclass.
+
+4. COLLECTIONS
+List is ordered and allows duplicates. ArrayList is commonly used for indexed access.
+Set stores unique values. HashSet is fast for average lookup; TreeSet keeps sorted values.
+Map stores key-value pairs. HashMap is widely used; LinkedHashMap preserves insertion order; ConcurrentHashMap supports concurrent access.
+
+Example:
+Map<String,Integer> experience = new HashMap<>();
+experience.put("Java",3);
+experience.put("Angular",1);
+
+Understand equals() and hashCode() before using custom objects in hashed collections.
+
+5. EXCEPTION HANDLING
+• Checked exceptions must be handled or declared.
+• Unchecked exceptions extend RuntimeException.
+• try/catch handles recoverable failures.
+• finally performs cleanup.
+• try-with-resources closes resources automatically.
+• Custom exceptions express business failures clearly.
+
+Avoid empty catch blocks, catching Exception everywhere and exposing internal stack traces.
+
+6. MULTITHREADING
+A thread is an independent path of execution.
+• Runnable and Callable represent tasks.
+• ExecutorService manages thread pools.
+• synchronized protects critical sections.
+• volatile gives visibility but does not make compound operations atomic.
+• CompletableFuture supports asynchronous workflows.
+
+A race condition occurs when multiple threads modify shared data and the result depends on execution timing.
+
+7. SQL AND DATABASE DESIGN
+Core operations: SELECT, INSERT, UPDATE, DELETE, JOIN, GROUP BY and ORDER BY.
+
+Example:
+SELECT u.name, COUNT(o.id) AS order_count
+FROM users u
+LEFT JOIN orders o ON o.user_id = u.id
+GROUP BY u.id,u.name;
+
+Use primary keys, foreign keys and transactions. Add indexes according to real query patterns. Inspect slow queries instead of adding indexes blindly.
+
+8. SPRING CORE AND SPRING BOOT
+Spring manages application objects as beans.
+• Inversion of Control: Spring controls object creation.
+• Dependency Injection: required objects are supplied.
+• @Component, @Service and @Repository register classes.
+• Constructor injection is explicit and easy to test.
+
+Spring Boot adds starter dependencies, auto-configuration, an embedded server, profiles and health endpoints.
+
+Recommended layering:
+controller → service → repository → database
+DTO → validation → exception handler
+config → security and infrastructure
+
+Controllers should validate HTTP input, call services and return HTTP responses. Business logic belongs in services.
+
+9. REST API DEVELOPMENT
+Important annotations:
+@RestController, @RequestMapping, @GetMapping, @PostMapping, @PutMapping, @DeleteMapping, @RequestBody, @PathVariable, @RequestParam and @Valid.
+
+Status codes:
+• 200 successful read/update.
+• 201 resource created.
+• 204 success without response body.
+• 400 invalid input.
+• 401 authentication missing or invalid.
+• 403 authenticated but not authorised.
+• 404 resource not found.
+• 409 conflict or duplicate state.
+• 500 unexpected server error.
+
+Use nouns in URLs, validate every request, return consistent errors, add pagination and never expose passwords or tokens.
+
+10. JPA AND HIBERNATE
+JPA is a specification; Hibernate is a common implementation.
+Common annotations: @Entity, @Id, @GeneratedValue, @Column, @OneToMany, @ManyToOne and @Transactional.
+
+Repository example:
+interface UserRepository extends JpaRepository<User,Long> {
+    Optional<User> findByEmail(String email);
+}
+
+Important problems:
+• N+1 query problem.
+• LazyInitializationException.
+• Incorrect cascading.
+• Large object graphs.
+• Poor transaction boundaries.
+
+Use DTOs, projections, fetch joins or entity graphs according to the requirement. Check generated SQL for performance-sensitive code.
+
+11. VALIDATION AND SECURITY
+Validation annotations include @NotBlank, @Email, @Size, @Min, @Max and @Pattern.
+Use @RestControllerAdvice for consistent error responses.
+
+Secure access-code login:
+• Keep hashes only in Spring Boot.
+• Never put usable codes or hashes in Angular.
+• Validate using BCrypt or Argon2.
+• Issue a random opaque session token.
+• Re-check active-code status on every protected request.
+• Revoke sessions immediately when a code is removed.
+• Use sessionStorage when closing the tab must end the local session.
+• Rate-limit login attempts and use HTTPS.
+• Do not try to hide Developer Tools; protect server-side data.
+
+12. ANGULAR
+Angular building blocks:
+• Components render the UI.
+• Services contain reusable logic.
+• Routing switches pages.
+• Reactive Forms provide structured validation.
+• HttpClient calls Spring Boot.
+• Interceptors attach common headers.
+• Guards control navigation, but backend authorisation remains mandatory.
+
+Flow:
+Template event → component method → service → HttpClient → Spring Boot API → Observable result → UI update.
+
+RxJS operators:
+map, switchMap, debounceTime, catchError, tap and takeUntil.
+Avoid nested subscriptions; compose observable pipelines.
+
+13. TESTING
+Backend: JUnit, Mockito, MockMvc, @DataJpaTest and integration tests.
+Frontend: component tests, HTTP mocks, form validation and route-guard tests.
+Use Arrange → Act → Assert.
+
+14. BUILD AND DEPLOYMENT
+Backend:
+mvn clean
+mvn test
+mvn package
+
+Frontend:
+npm install
+ng test
+ng build
+
+Deployment flow:
+Source → Angular build → Spring Boot package → Docker image → registry → deployment → health check → logs.
+Keep secrets in environment variables or a secret manager.
+
+15. CAPSTONE PROJECT
+Build the Learning and Career Hub with:
+• English, Hindi and Odia selection.
+• Access-code login.
+• Course discovery.
+• Detailed topic-wise notes.
+• PDF/DOC download.
+• Job discovery.
+• ATS resume assistant.
+• Admin code management.
+• Immediate session revocation.
+
+16. 12-WEEK PLAN
+Week 1 Java syntax and methods.
+Week 2 OOP and clean code.
+Week 3 Collections, streams and exceptions.
+Week 4 Threads, JDBC and SQL.
+Week 5 Spring Core and Boot.
+Week 6 REST, validation and errors.
+Week 7 JPA, transactions and performance.
+Week 8 Security and API testing.
+Week 9 TypeScript and Angular components.
+Week 10 Forms, routing, RxJS and HTTP.
+Week 11 Testing, Git, Docker and deployment.
+Week 12 Complete and present the capstone project.
+
+17. INTERVIEW QUESTIONS
+1. Why is constructor injection preferred?
+2. HashMap versus ConcurrentHashMap?
+3. Checked versus unchecked exceptions?
+4. How does @Transactional work?
+5. What causes N+1 queries?
+6. Difference between 401 and 403?
+7. Why return DTOs instead of entities?
+8. Observable versus Promise?
+9. How do you secure code-based login?
+10. How do you revoke an active session immediately?
+11. How do you diagnose a slow API?
+12. Explain one complete Angular-to-database request.
+
+18. FINAL CHECKLIST
+□ Explain OOP clearly.
+□ Choose the correct collection.
+□ Handle exceptions safely.
+□ Write joins and understand indexes.
+□ Build layered Spring Boot APIs.
+□ Validate input and return consistent errors.
+□ Use JPA without common performance mistakes.
+□ Build Angular components, forms and services.
+□ Write useful tests.
+□ Use Git and Docker safely.
+□ Explain the complete architecture confidently.
+
+END OF DETAILED NOTES`;}
+function genericNotes(topic,syllabus,lang){
+ if(lang==='hi')return `${topic} — विस्तृत विषयवार नोट्स\n\nपाठ्यक्रम/लक्ष्य:\n${syllabus||'अतिरिक्त पाठ्यक्रम नहीं दिया गया।'}\n\n1. परिचय\n${topic} क्या है, इसकी आवश्यकता क्यों है और इसका उपयोग कहाँ होता है—इसे स्पष्ट रूप से समझें।\n\n2. सीखने के उद्देश्य\n• मुख्य शब्द और परिभाषाएँ समझें।\n• विषय को छोटे भागों में बाँटें।\n• उदाहरण के साथ उपयोग करें।\n• अपने शब्दों में समझाएँ।\n\n3. अध्ययन विधि\n1. मूल शब्दावली पढ़ें।\n2. एक छोटा उदाहरण देखें।\n3. उदाहरण स्वयं दोहराएँ।\n4. हर चरण का कारण लिखें।\n5. बिना नोट्स देखे समझाएँ।\n\n4. अभ्यास\n• दस फ्लैशकार्ड बनाएँ।\n• 150 शब्दों में सार लिखें।\n• तीन आसान और दो मध्यम प्रश्न हल करें।\n• एक छोटा प्रोजेक्ट बनाएँ।\n\n5. प्रश्न\n1. ${topic} की सरल परिभाषा क्या है?\n2. इसके मुख्य भाग क्या हैं?\n3. एक वास्तविक उदाहरण दीजिए।\n4. सामान्य गलतियाँ क्या हैं?\n5. कौन-सा प्रोजेक्ट समझ प्रदर्शित कर सकता है?`;
+ if(lang==='or')return `${topic} — ବିସ୍ତୃତ ବିଷୟଭିତ୍ତିକ ନୋଟ୍\n\nପାଠ୍ୟକ୍ରମ/ଲକ୍ଷ୍ୟ:\n${syllabus||'ଅତିରିକ୍ତ ପାଠ୍ୟକ୍ରମ ଦିଆଯାଇନାହିଁ।'}\n\n1. ପରିଚୟ\n${topic} କ’ଣ, କାହିଁକି ଦରକାର ଓ କେଉଁଠି ବ୍ୟବହାର ହୁଏ—ସ୍ପଷ୍ଟ ଭାବେ ବୁଝନ୍ତୁ।\n\n2. ଶିକ୍ଷା ଲକ୍ଷ୍ୟ\n• ମୁଖ୍ୟ ପଦ ଓ ସଂଜ୍ଞା ବୁଝନ୍ତୁ।\n• ବିଷୟକୁ ଛୋଟ ଅଂଶରେ ବାଣ୍ଟନ୍ତୁ।\n• ଉଦାହରଣ ସହିତ ପ୍ରୟୋଗ କରନ୍ତୁ।\n• ନିଜ ଭାଷାରେ ବୁଝାନ୍ତୁ।\n\n3. ଶିକ୍ଷା ପଦ୍ଧତି\n1. ମୂଳ ଶବ୍ଦାବଳୀ ପଢ଼ନ୍ତୁ।\n2. ଛୋଟ ଉଦାହରଣ ଦେଖନ୍ତୁ।\n3. ନିଜେ କରନ୍ତୁ।\n4. ପ୍ରତ୍ୟେକ ପଦକ୍ରମର କାରଣ ଲେଖନ୍ତୁ।\n5. ନୋଟ୍ ନଦେଖି ବୁଝାନ୍ତୁ।\n\n4. ଅଭ୍ୟାସ\n• 10ଟି ଫ୍ଲାଶକାର୍ଡ କରନ୍ତୁ।\n• 150 ଶବ୍ଦରେ ସାରାଂଶ ଲେଖନ୍ତୁ।\n• ଗୋଟିଏ ଛୋଟ ପ୍ରକଳ୍ପ କରନ୍ତୁ।`;
+ return `${topic.toUpperCase()} — DETAILED TOPIC-WISE NOTES\n\nSyllabus or goals:\n${syllabus||'No additional syllabus supplied.'}\n\n1. OVERVIEW\nUnderstand what ${topic} is, why it matters, where it is used and what problem it solves.\n\n2. OBJECTIVES\n• Define important terms.\n• Divide the topic into smaller concepts.\n• Apply it through examples.\n• Explain it without reading notes.\n\n3. STUDY METHOD\n1. Learn the vocabulary.\n2. Study one worked example.\n3. Repeat it independently.\n4. Explain why each step is required.\n5. Create and solve a variation.\n\n4. PRACTICE\n• Make ten flashcards.\n• Write a 150-word summary.\n• Solve three easy and two medium questions.\n• Build one small project.\n\n5. REVIEW QUESTIONS\n1. Define ${topic} simply.\n2. What are its major components?\n3. Give one practical use case.\n4. What mistakes do beginners make?\n5. What project can demonstrate understanding?`;
+}
+</script>
+</body>
+</html>
